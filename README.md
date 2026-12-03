@@ -12,12 +12,11 @@ About 15% of colorectal cancers are **microsatellite instable (MSI)**. MSI matte
 
 ```mermaid
 flowchart LR
-    A["H&E tissue tiles<br/>193k images"] --> B["CNN<br/>(ImageNet transfer learning)"]
-    B --> C["MSI score per tile"]
-    C --> D["Average per patient"]
-    E["TCGA clinical record<br/>age, stage, lymph nodes, location"] --> F["Random Forest"]
-    D --> F
-    F --> G["MSI or MSS<br/>per patient"]
+    A["Tissue tiles"] --> B["ResNet-50"]
+    B --> C["Patient image score"]
+    C --> F["Random Forest"]
+    E["Clinical record"] --> F
+    F --> G["MSI / MSS"]
 ```
 
 1. **Image models.** Compared three ImageNet-pretrained CNNs: ResNet-50, VGG-19 and EfficientNet-B0. Each had a frozen backbone and a trainable head with dropout and L2 regularisation, trained on 74,728 tiles with balanced classes, with a further 18,681 held out.
