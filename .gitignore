@@ -1,0 +1,5 @@
+Data/
+resnet_model_final/
+.ipynb_checkpoints/
+.DS_Store
+__pycache__/

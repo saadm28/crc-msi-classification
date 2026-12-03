@@ -1,0 +1,8 @@
+# Originally run with Python 3.9 and TensorFlow 2.17 on an Apple-silicon GPU (tensorflow-metal).
+tensorflow>=2.15
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+openpyxl  # reads the TCGA clinical spreadsheet
